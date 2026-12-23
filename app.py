@@ -7,7 +7,7 @@ orders = []
 def home():
     return "<h1>OrderApp is live!</h1><p>Version 2</p>"
 
-@app.get("/health")
+@app.get("/healthh")
 def health():
     return jsonify(status="ok", version="2")
 
