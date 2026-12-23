@@ -23,7 +23,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                    ssh $APP_HOST "cd /opt/orderapp && git rev-parse HEAD > ~/last_good && git pull --ff-only && venv/bin/pip install -r requirements.txt && sudo systemctl restart orderapp"
+                    ssh $APP_HOST "cd /opt/orderapp && git rev-parse HEAD > ~/last_good && git fetch origin && git reset --hard $GIT_COMMIT && venv/bin/pip install -r requirements.txt && sudo systemctl restart orderapp"
                 '''
             }
         }
