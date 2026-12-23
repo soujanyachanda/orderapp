@@ -5,11 +5,11 @@ orders = []
 
 @app.get("/")
 def home():
-    return "<h1>OrderApp is live!</h1><p>Version 2</p>"
+    return "<h1>OrderApp is live!</h1><p>Version 3</p>"
 
 @app.get("/health")
 def health():
-    return jsonify(status="ok", version="2")
+    return jsonify(status="ok", version="3")
 
 @app.get("/orders")
 def list_orders():
