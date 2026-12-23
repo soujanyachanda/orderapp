@@ -23,7 +23,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                    ssh $APP_HOST "cd /opt/orderapp && git pull --ff-only && venv/bin/pip install -r requirements.txt && sudo systemctl restart orderapp"
+                    ssh $APP_HOST "cd /opt/orderapp && git rev-parse HEAD > ~/last_good && git pull --ff-only && venv/bin/pip install -r requirements.txt && sudo systemctl restart orderapp"
                 '''
             }
         }
@@ -33,6 +33,14 @@ pipeline {
                 sh '''
                     ssh $APP_HOST "curl -fsS --retry 5 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health"
                 '''
+            }
+            post {
+                failure {
+                    echo 'Health check failed. Rolling back to the previous version.'
+                    sh '''
+                        ssh $APP_HOST 'cd /opt/orderapp && git reset --hard $(cat ~/last_good) && venv/bin/pip install -r requirements.txt && sudo systemctl reset-failed orderapp && sudo systemctl restart orderapp'
+                    '''
+                }
             }
         }
     }
