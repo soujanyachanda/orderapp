@@ -1,5 +1,7 @@
 from flask import Flask, jsonify, request
-
+import os
+if os.getcwd() == "/opt/orderapp":
+    raise RuntimeError("Broken on purpose")
 app = Flask(__name__)
 orders = []
 
